@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sa1dash.github.io/Movie-Wheel/sitemap.xml
