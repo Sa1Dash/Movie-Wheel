@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Что посмотреть сегодня — Барабан 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true"></div>
+
+  <main class="container">
+    <h1>Что посмотреть сегодня</h1>
+    <p class="sub">Барабан с фильмами для вечернего выбора</p>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="500" height="500"></canvas>
+    </div>
+
+    <button class="spin-btn" id="spinBtn">Крутить барабан</button>
+
+    <section class="result" id="result" hidden>
+      <h2 id="resTitle"></h2>
+      <div class="meta" id="resMeta"></div>
+      <p class="desc" id="resDesc"></p>
+      <div class="actions">
+        <button id="seenBtn">Уже смотрел — убрать</button>
+      </div>
+    </section>
+
+    <section class="add-box">
+      <h3>Добавить свой фильм</h3>
+      <form id="addForm">
+        <input type="text" id="movieTitle" placeholder="Название фильма" required />
+        <select id="movieGenre">
+          <option value="Ужасы">Ужасы</option>
+          <option value="Боевик">Боевик</option>
+          <option value="Фантастика">Фантастика</option>
+          <option value="Комедия">Комедия</option>
+          <option value="Приключения">Приключения</option>
+          <option value="Драма">Драма</option>
+          <option value="Триллер">Триллер</option>
+        </select>
+        <input type="text" id="movieDesc" placeholder="Короткое описание (необязательно)" />
+        <button type="submit">Добавить на барабан</button>
+      </form>
+      <button id="resetBtn" class="ghost-btn">Сбросить скрытые фильмы</button>
+    </section>
+
+    <section class="donate-box" aria-label="Донат на Bybit">
+      <div class="donate-head">
+        <h3>Донат на Bybit</h3>
+        <span class="donate-badge" id="bybitUidBadge" hidden></span>
+      </div>
+      <p class="donate-text">Если сайт помог выбрать кино — можно поддержать по QR-коду в приложении Bybit.</p>
+
+      <div class="bybit-qr-wrap">
+        <img id="bybitQrImg" class="bybit-qr" src="bybit-qr.png" alt="QR-код для доната на Bybit" />
+        <div id="bybitQrFallback" class="bybit-qr-fallback" hidden>
+          Положи файл <code>bybit-qr.png</code> рядом с <code>index.html</code>
+        </div>
+        <div class="bybit-qr-caption">Отсканируй в приложении Bybit</div>
+      </div>
+
+      <div class="donate-actions">
+        <a id="bybitLinkBtn" class="donate-primary" href="https://www.bybit.com/invite?ref=VGEDV6W" target="_blank" rel="noopener noreferrer">
+          Открыть Bybit (реф)
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>by SaiDash</span>
+      <span class="dot">•</span>
+      <span id="poolCounter"></span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
